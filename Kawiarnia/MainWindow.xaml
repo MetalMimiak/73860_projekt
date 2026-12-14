@@ -1,0 +1,35 @@
+<Window x:Class="Kawiarnia.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:widoki="clr-namespace:Kawiarnia.Widoki"
+        Title="Kawiarnia - obsługa lokalu" Height="740" Width="1100" FontSize="14"
+        MinHeight="660" MinWidth="1040" WindowStartupLocation="CenterScreen"
+        Background="{StaticResource Tlo}" Foreground="{StaticResource Ciemny_Braz}">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="{StaticResource Ciemny_Braz}" Padding="16,10">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="☕" FontSize="28" Foreground="{StaticResource Karmel}" VerticalAlignment="Center"
+                           Margin="0,0,10,0"/>
+                <TextBlock Text="Kawiarnia" FontFamily="Georgia" FontSize="24" Foreground="White"
+                           VerticalAlignment="Center"/>
+                <TextBlock Text="obsługa lokalu" Foreground="{StaticResource Latte}" VerticalAlignment="Center"
+                           Margin="12,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <TabControl x:Name="Zakladki" Margin="8" SelectionChanged="Zmiana_Zakladki" Background="{StaticResource Tlo}" BorderBrush="{StaticResource Brazowy}" BorderThickness="0,2,0,0" Padding="0">
+            <TabItem Header="Zamówienia">
+                <widoki:Widok_Zamowien/>
+            </TabItem>
+            <TabItem Header="Menu">
+                <widoki:Widok_Menu/>
+            </TabItem>
+            <TabItem Header="Stoliki">
+                <widoki:Widok_Stolikow/>
+            </TabItem>
+            <TabItem Header="Paragony">
+                <widoki:Widok_Paragonow/>
+            </TabItem>
+        </TabControl>
+    </DockPanel>
+</Window>
