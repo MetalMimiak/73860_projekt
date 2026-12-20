@@ -25,10 +25,21 @@ namespace Kawiarnia.Widoki
 
                 decimal utarg = 0M;
                 decimal utarg_dzisiaj = 0M;
+                decimal gotowka = 0M;
+                decimal karta = 0M;
 
                 foreach (Paragon paragon in paragony)
                 {
                     utarg += paragon.Suma;
+
+                    if (paragon.Metoda_Platnosci == "Gotówka")
+                    {
+                        gotowka += paragon.Suma;
+                    }
+                    else if (paragon.Metoda_Platnosci == "Karta")
+                    {
+                        karta += paragon.Suma;
+                    }
 
                     if (paragon.Data_Wystawienia.Date == DateTime.Today)
                     {
@@ -37,7 +48,8 @@ namespace Kawiarnia.Widoki
                 }
 
                 Tekst_Utarg.Text = $"Dzisiaj: {utarg_dzisiaj:F2} zł  |  " +
-                    $"Liczba paragonów: {paragony.Count}, łączna kwota: {utarg:F2} zł";
+                    $"Liczba paragonów: {paragony.Count}, łączna kwota: {utarg:F2} zł\n" +
+                    $"Gotówka: {gotowka:F2} zł  |  Karta: {karta:F2} zł";
             }
             catch (Exception blad)
             {

@@ -9,7 +9,7 @@
 
         <DockPanel Margin="0,25,0,0">
             <TextBlock x:Name="Tekst_Utarg" DockPanel.Dock="Bottom" FontWeight="Bold" FontSize="14"
-                       Margin="0,8,0,0" HorizontalAlignment="Right"/>
+                       Margin="0,8,0,0" HorizontalAlignment="Right" TextAlignment="Right"/>
 
             <DataGrid x:Name="Tabela_Paragonow" SelectionChanged="Zmiana_Zaznaczenia">
                 <DataGrid.Columns>
