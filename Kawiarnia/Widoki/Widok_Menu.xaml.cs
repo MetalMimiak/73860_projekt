@@ -19,11 +19,29 @@ namespace Kawiarnia.Widoki
         {
             try
             {
-                Tabela_Menu.ItemsSource = _repozytorium.Pobierz_Wszystkie();
+                List<Pozycja_Menu> znalezione = new List<Pozycja_Menu>();
+
+                foreach (Pozycja_Menu pozycja in _repozytorium.Pobierz_Wszystkie())
+                {
+                    if (pozycja.Nazwa.Contains(Pole_Szukaj.Text.Trim(), StringComparison.CurrentCultureIgnoreCase))
+                    {
+                        znalezione.Add(pozycja);
+                    }
+                }
+
+                Tabela_Menu.ItemsSource = znalezione;
             }
             catch (Exception blad)
             {
                 Komunikaty.Blad($"Nie udało się wczytać menu.\n\n{blad.Message}");
+            }
+        }
+
+        private void Zmiana_Szukania(object sender, TextChangedEventArgs e)
+        {
+            if (IsLoaded)
+            {
+                Odswiez();
             }
         }
 
